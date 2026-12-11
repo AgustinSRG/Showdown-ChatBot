@@ -7,6 +7,7 @@
 const Path = require('path');
 
 const typechart = require(Path.resolve(__dirname, 'typechart.js'));
+const ChampionsMoves = require(Path.resolve(__dirname, '..', 'data', 'champions', 'moves.js')).BattleMovedex;
 
 class Pokemon {
 	constructor(template, properties) {
@@ -18,6 +19,7 @@ class Pokemon {
 		this.item = null;
 		this.stats = Object.create(null);
 		this.evs = Object.create(null);
+		this.sp = Object.create(null);
 		this.ivs = Object.create(null);
 		this.dvs = Object.create(null);
 		this.nature = null;
@@ -67,8 +69,20 @@ class Pokemon {
 		}
 	}
 
-	getStats(gen) {
+	getSP(stat) {
+		if (typeof this.sp[stat] === "number") {
+			return Math.max(0, Math.min(32, Math.floor(this.sp[stat])));
+		}
+		if (typeof this.evs[stat] === "number" && this.evs[stat] > 0) {
+			return Math.min(32, Math.ceil(this.evs[stat] / 8));
+		}
+		return 0;
+	}
+
+	getStats(gen, gconditions) {
 		if (!gen) gen = 9;
+		let isChampions = !!(gconditions && gconditions["champions"]);
+		let hasLevelClause = !!(gconditions && gconditions["levelclausemod"]);
 		let stats = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 		let res = Object.create(null);
 		for (let i = 0; i < stats.length; i++) {
@@ -87,7 +101,30 @@ class Pokemon {
 				}
 			}
 
-			if (gen <= 2) {
+			if (isChampions) {
+				let sp = this.getSP(stats[i]);
+				let val;
+				if (hasLevelClause) {
+					let evEquivalent = Math.max(2 * sp - 1, 0);
+					if (stats[i] === 'hp') {
+						res[stats[i]] = Math.floor((2 * this.getBaseStat(stats[i]) + 31 + evEquivalent) * this.level / 100) + this.level + 10;
+						continue;
+					}
+					val = Math.floor((2 * this.getBaseStat(stats[i]) + 31 + evEquivalent) * this.level / 100) + 5;
+				} else {
+					if (stats[i] === 'hp') {
+						res[stats[i]] = this.getBaseStat(stats[i]) + sp + 75;
+						continue;
+					}
+					val = this.getBaseStat(stats[i]) + sp + 20;
+				}
+				if (natureValue > 1) {
+					val = Math.floor((val * 110) / 100);
+				} else if (natureValue < 1) {
+					val = Math.floor((val * 90) / 100);
+				}
+				res[stats[i]] = val;
+			} else if (gen <= 2) {
 				if (stats[i] === 'hp') {
 					res[stats[i]] = Math.floor(((this.getBaseStat(stats[i]) + this.getDV(stats[i])) * 2 + Math.floor((Math.sqrt(65024) + 1) / 4)) * this.level / 100) + 10 + this.level;
 				} else {
@@ -212,6 +249,10 @@ exports.calculate = function (pokeA, pokeB, move, conditionsA, conditionsB, gcon
 	if (!gen) gen = 9;
 	if (!gconditions) gconditions = Object.create(null);
 
+	if (gconditions["champions"] && move && move.id && ChampionsMoves[move.id]) {
+		move = Object.assign({}, move, ChampionsMoves[move.id]);
+	}
+
 	const pokeAIgnoredAbility = gen < 3 || pokeA.supressedAbility || ((gconditions["magicroom"] || conditionsA.volatiles["embargo"] || !pokeA.item || pokeA.item.id !== "abilityshield") && (gconditions["neutralizinggas"]));
 	const pokeBIgnoredAbility = gen < 3 || pokeB.supressedAbility || ((gconditions["magicroom"] || conditionsB.volatiles["embargo"] || !pokeB.item || pokeB.item.id !== "abilityshield") && (gconditions["neutralizinggas"] || move.ignoreAbility || (pokeA.ability && !pokeAIgnoredAbility && (pokeA.ability.id in { "moldbreaker": 1, "turboblaze": 1, "teravolt": 1 }))));
 
@@ -226,7 +267,7 @@ exports.calculate = function (pokeA, pokeB, move, conditionsA, conditionsB, gcon
 		offTypes = [pokeA.tera];
 	}
 
-	let statsA = pokeA.getStats(gen), statsB = pokeB.getStats(gen);
+	let statsA = pokeA.getStats(gen, gconditions), statsB = pokeB.getStats(gen, gconditions);
 
 	let atk, def, bp, atkStat, defStat;
 	let cat, defcat;

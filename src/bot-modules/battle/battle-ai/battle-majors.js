@@ -65,6 +65,10 @@ exports.setup = function (App, BattleData) {
 			if (Text.toId(this.tier) === "inversebattle") {
 				this.conditions["inversebattle"] = true;
 			}
+			if (Text.toId(this.tier).indexOf("champions") >= 0) {
+				this.conditions["champions"] = true;
+				this.mod = "champions";
+			}
 			if (!isIntro) {
 				this.start();
 			}
@@ -105,8 +109,11 @@ exports.setup = function (App, BattleData) {
 		rule: function (args, kwargs) {
 			const rule = args[1].split(':')[0];
 			this.rules.push(rule);
-			if (Text.toId(rule) === "inversemod") {
+			const ruleId = Text.toId(rule);
+			if (ruleId === "inversemod") {
 				this.conditions["inversebattle"] = true;
+			} else if (ruleId === "levelclausemod") {
+				this.conditions["levelclausemod"] = true;
 			}
 		},
 
@@ -335,7 +342,8 @@ exports.setup = function (App, BattleData) {
 			let poke = this.getActive(args[1]);
 			let det = this.parsePokemonIdent(args[1]);
 			let poke2 = this.getActive(args[3]);
-			let moveTemplate = BattleData.getMove(args[2], this.gen);
+			const isChampions = !!(this.conditions && this.conditions.champions);
+			let moveTemplate = BattleData.getMove(args[2], isChampions ? 'champions' : this.gen);
 			let fromeffect = null;
 			let noDeductPP = false;
 			this.lastMove = {
@@ -366,7 +374,7 @@ exports.setup = function (App, BattleData) {
 				}
 			}
 			if (!move) {
-				move = new Move(moveTemplate);
+				move = new Move(moveTemplate, isChampions);
 				if (poke.transformed) move.pp = 5;
 				poke.moves.push(move);
 			}
@@ -419,7 +427,8 @@ exports.setup = function (App, BattleData) {
 		cant: function (args, kwargs, isIntro) {
 			let poke = this.getActive(args[1]);
 			let effect = BattleData.getEffect(args[2], this.gen);
-			let moveTemplate = BattleData.getMove(args[3] || "", this.gen);
+			const isChampions = !!(this.conditions && this.conditions.champions);
+			let moveTemplate = BattleData.getMove(args[3] || "", isChampions ? 'champions' : this.gen);
 			let det = this.parsePokemonIdent(args[1]);
 			switch (effect.id) {
 				case 'taunt':
@@ -451,7 +460,7 @@ exports.setup = function (App, BattleData) {
 				}
 			}
 			if (!move) {
-				move = new Move(moveTemplate);
+				move = new Move(moveTemplate, isChampions);
 				if (poke.transformed) move.pp = 5;
 				poke.moves.push(move);
 			}
