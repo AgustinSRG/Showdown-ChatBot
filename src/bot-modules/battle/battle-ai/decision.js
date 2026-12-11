@@ -199,6 +199,17 @@ exports.getDecisions = function (battle) {
 		let n = 1;
 		if (battle.gametype === 'doubles') n = 2;
 		else if (battle.gametype === 'triples') n = 3;
+		const maxChosenTeamSize = req.maxChosenTeamSize || (battle.teamPreview > 1 ? battle.teamPreview : 0);
+		if (maxChosenTeamSize > 0 && req.side && req.side.pokemon) {
+			const targetSize = Math.min(maxChosenTeamSize, req.side.pokemon.length);
+			let perms = 1;
+			for (let k = 0; k < targetSize; k++) {
+				perms *= (req.side.pokemon.length - k);
+			}
+			if (perms <= 1000) {
+				n = targetSize;
+			}
+		}
 		let comb = generateTeamCombinations(req.side.pokemon.length, n);
 		for (let i = 0; i < comb.length; i++) {
 			res.push([new TeamDecision(comb[i])]);

@@ -139,18 +139,24 @@ exports.setup = function (App, CustomModules, ExternalService) {
 						for (let j = 0; j < decision[i].team.length; j++) {
 							team.push(decision[i].team[j] + 1);
 						}
+						let totalPokemon = (this.request && this.request.side && this.request.side.pokemon) ? this.request.side.pokemon.length : 0;
+						let reqTeamSize = (this.request && this.request.maxChosenTeamSize) ? this.request.maxChosenTeamSize : (this.teamPreview > 1 ? this.teamPreview : 0);
+						let targetLength = reqTeamSize > 0 ? Math.min(reqTeamSize, totalPokemon || reqTeamSize) : totalPokemon;
 						let first = team[0] || 1;
 						for (let j = first - 1; j > 0; j--) {
+							if (targetLength > 0 && team.length >= targetLength) break;
 							if (team.indexOf(j) === -1) {
 								team.push(j);
 							}
 						}
-						if (this.request && this.request.side && this.request.side.pokemon) {
-							for (let j = 1; j <= this.request.side.pokemon.length; j++) {
-								if (team.indexOf(j) === -1) {
-									team.push(j);
-								}
+						for (let j = 1; j <= totalPokemon; j++) {
+							if (targetLength > 0 && team.length >= targetLength) break;
+							if (team.indexOf(j) === -1) {
+								team.push(j);
 							}
+						}
+						if (targetLength > 0 && team.length > targetLength) {
+							team = team.slice(0, targetLength);
 						}
 						str += "team " + team.join(",");
 						break;
