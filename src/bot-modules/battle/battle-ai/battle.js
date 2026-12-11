@@ -157,6 +157,8 @@ exports.setup = function (App, CustomModules, ExternalService) {
 					case "move":
 						str += "move " + (decision[i].moveId + 1);
 						if (decision[i].mega) str += " mega";
+						if (decision[i].megax) str += " megax";
+						if (decision[i].megay) str += " megay";
 						if (decision[i].zmove) str += " zmove";
 						if (decision[i].ultra) str += " ultra";
 						if (decision[i].terastallize) str += " terastallize";
@@ -731,7 +733,7 @@ exports.setup = function (App, CustomModules, ExternalService) {
 			pokeA.hp = condition.hp;
 			pokeA.stats = p.stats;
 			pokeA.helpers = Object.create(null);
-			if (forceMega && (p.canMegaEvo || (this.request.active && this.request.active[sideId] && this.request.active[sideId].canMegaEvo))) {
+			if (forceMega && DecisionMaker.canMegaEvo(this.request.active ? this.request.active[sideId] : null, p)) {
 				if (pokeA.item.megaStone) {
 					let megaSpecies = pokeA.item.megaStone;
 

@@ -20,6 +20,7 @@
 const Path = require('path');
 const Text = Tools('text');
 const Calc = require(Path.resolve(__dirname, '..', 'calc.js'));
+const DecisionMaker = require(Path.resolve(__dirname, '..', 'decision.js'));
 const Pokemon = Calc.Pokemon;
 const Conditions = Calc.Conditions;
 
@@ -300,8 +301,8 @@ exports.setup = function (Data) {
 		if (move.category === "Status") return 0;
 		if (BadMoves.indexOf(move.id) >= 0) return 0;
 
-		if (a.canMegaEvo || p.canMegaEvo) {
-			if (!des.mega) return 0; // Mega evolve by default
+		if (DecisionMaker.canMegaEvo(a, p)) {
+			if (!DecisionMaker.decisionUsesMega(des, a, p)) return 0; // Mega evolve by default
 		}
 
 		if (a.canUltraBurst) {
