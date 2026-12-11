@@ -145,7 +145,7 @@ class Damage {
 	}
 
 	getChance(p) {
-		if (!this.percents || this.percents.length) return 0;
+		if (!this.percents || !this.percents.length) return 0;
 		if (!this.hp || this.hp <= 0) return 100;
 		let s = 0;
 		for (let i = 0; i < this.percents.length; i++) {

@@ -191,11 +191,11 @@ exports.setup = function (App, BattleData) {
 		},
 
 		clearpoke: function (args, kwargs) {
-			this.players.p1.teamPv = [];
-			this.players.p2.teamPv = [];
-			for (let i = 0; i < this.players.p1.active.length; i++) {
-				this.players.p1.active[i] = null;
-				this.players.p1.active[i] = null;
+			for (let side in this.players) {
+				this.players[side].teamPv = [];
+				for (let i = 0; i < this.players[side].active.length; i++) {
+					this.players[side].active[i] = null;
+				}
 			}
 		},
 
@@ -318,7 +318,6 @@ exports.setup = function (App, BattleData) {
 			poke.passing = false;
 			poke.passingSubstitute = false;
 			poke.hp = 0;
-			poke.tera = '';
 			if (!isIntro) this.message("faint", det.side, poke.name);
 		},
 

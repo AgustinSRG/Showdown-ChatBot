@@ -136,7 +136,7 @@ exports.setup = function (App, BattleData) {
 			let poke = this.getActive(args[1]);
 			let stat = args[2];
 			let n = parseInt(args[3]) || 0;
-			poke.setBoost(stat, (-1) * n);
+			poke.setBoost(stat, n);
 			if (kwargs.from) {
 				let effect = BattleData.getEffect(kwargs.from, this.gen);
 				switch (effect.id) {
