@@ -7,6 +7,7 @@
 const Path = require('path');
 const Text = Tools('text');
 const Calc = require(Path.resolve(__dirname, '..', 'calc.js'));
+const DecisionMaker = require(Path.resolve(__dirname, '..', 'decision.js'));
 const TypeChart = require(Path.resolve(__dirname, '..', 'typechart.js'));
 const Pokemon = Calc.Pokemon;
 const Conditions = Calc.Conditions;
@@ -269,8 +270,8 @@ exports.setup = function (Data) {
 				pokeA.typechange = null;
 			}
 
-			if (battle.request.active[0].canMegaEvo || battle.request.side.pokemon[0].canMegaEvo) {
-				if (!des.mega) continue; // Mega evolve by default
+			if (DecisionMaker.canMegaEvo(battle.request.active[0], battle.request.side.pokemon[0])) {
+				if (!DecisionMaker.decisionUsesMega(des, battle.request.active[0], battle.request.side.pokemon[0])) continue; // Mega evolve by default
 			}
 			if (battle.request.active[0].canUltraBurst) {
 				if (!des.ultra) continue; // Ultra burst by default
@@ -964,8 +965,8 @@ exports.setup = function (Data) {
 				pokeA.typechange = null;
 			}
 
-			if (battle.request.active[0].canMegaEvo || battle.request.side.pokemon[0].canMegaEvo) {
-				if (!des.mega) continue; // Mega evolve by default
+			if (DecisionMaker.canMegaEvo(battle.request.active[0], battle.request.side.pokemon[0])) {
+				if (!DecisionMaker.decisionUsesMega(des, battle.request.active[0], battle.request.side.pokemon[0])) continue; // Mega evolve by default
 			}
 			if (battle.request.active[0].canUltraBurst) {
 				if (!des.ultra) continue; // Ultra burst by default

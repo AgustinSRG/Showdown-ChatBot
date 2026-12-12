@@ -7,6 +7,7 @@
 const Path = require('path');
 const Text = Tools('text');
 const Calc = require(Path.resolve(__dirname, '..', 'calc.js'));
+const DecisionMaker = require(Path.resolve(__dirname, '..', 'decision.js'));
 const TypeChart = require(Path.resolve(__dirname, '..', 'typechart.js'));
 const Pokemon = Calc.Pokemon;
 const Conditions = Calc.Conditions;
@@ -458,9 +459,9 @@ exports.setup = function (Data) {
 				continue;
 			}
 
-			if (a.canMegaEvo || p.canMegaEvo) {
+			if (DecisionMaker.canMegaEvo(a, p)) {
 				// Mega evolve by default
-				if (!des.mega) {
+				if (!DecisionMaker.decisionUsesMega(des, a, p)) {
 					res.unviable.push(decisions[i]);
 					continue;
 				}
@@ -1136,9 +1137,9 @@ exports.setup = function (Data) {
 				move = dmove;
 			}
 
-			if (a.canMegaEvo || p.canMegaEvo) {
+			if (DecisionMaker.canMegaEvo(a, p)) {
 				// Mega evolve by default
-				if (!des.mega) {
+				if (!DecisionMaker.decisionUsesMega(des, a, p)) {
 					res.immune.push(decisions[i]);
 					continue;
 				}
