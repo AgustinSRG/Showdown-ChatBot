@@ -46,6 +46,7 @@ exports.setup = function (App, CustomModules, ExternalService) {
 
 			this.gametype = "singles";
 			this.gen = 9;
+			this.mod = null;
 			this.tier = "ou";
 			this.rules = [];
 			this.variations = [];
@@ -83,6 +84,13 @@ exports.setup = function (App, CustomModules, ExternalService) {
 			this.leaveForbidden = false;
 
 			this.turnSwitchCount = 0;
+		}
+
+		getDataGen() {
+			if (this.mod === "champions" || (this.conditions && this.conditions["champions"])) {
+				return "champions";
+			}
+			return this.gen;
 		}
 
 		send(data) {
@@ -858,7 +866,7 @@ exports.setup = function (App, CustomModules, ExternalService) {
 				return;
 			}
 
-			const move = BattleData.getMove(poke.helpers.lastReceivedMove, this.gen);
+			const move = BattleData.getMove(poke.helpers.lastReceivedMove, this.getDataGen());
 			const poke2 = poke.helpers.lastReceivedMoveOrigin;
 			const player2 = this.players[poke.helpers.lastReceivedMoveSide];
 

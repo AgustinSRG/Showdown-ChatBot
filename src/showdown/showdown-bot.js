@@ -821,6 +821,10 @@ class Bot {
 					if (!(code & 2)) formatData.ladder = false;
 					if (!(code & 4)) formatData.chall = false;
 					if (!(code & 8)) formatData.disableTournaments = true;
+					if (code & 16) formatData.level50 = true;
+					if (code & 64) formatData.bestOfDefault = true;
+					if (code & 128) formatData.teraPreviewDefault = true;
+					if (code & 256) formatData.itemClauseDefault = true;
 				} else {
 					if (name.substr(name.length - 2) === ',#') { // preset teams
 						formatData.team = false;

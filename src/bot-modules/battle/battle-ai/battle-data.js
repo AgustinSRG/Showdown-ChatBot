@@ -14,6 +14,20 @@ const Natures = require(Path.resolve(__dirname, "natures.js")).Natures;
 exports.setup = function (App) {
 	const BattleDataManager = Object.create(null);
 
+	function normalizeGen(gen) {
+		if (!gen || gen === 'champions' || gen > 9 || gen < 1) return 9;
+		return gen;
+	}
+
+	function calcMovePP(template, isChampions) {
+		let basePP = template.pp || 0;
+		if (isChampions) {
+			if (basePP > 20) basePP = 20;
+			return template.noPPBoosts ? basePP : Math.floor((basePP / 5 + 1) * 4);
+		}
+		return Math.floor(basePP * 1.60);
+	}
+
 	BattleDataManager.getEffect = function (effect, gen) {
 		if (!effect || typeof effect === 'string') {
 			let name = (effect || '').trim();
@@ -65,7 +79,7 @@ exports.setup = function (App) {
 	};
 
 	BattleDataManager.getPokemon = BattleDataManager.getTemplate = function (poke, gen, onlyBase) {
-		if (!gen || gen > 9 || gen < 1) gen = 9;
+		gen = normalizeGen(gen);
 		poke = Text.toId(poke || "");
 		let pokemon = Object.create(null);
 		let temp;
@@ -180,7 +194,8 @@ exports.setup = function (App) {
 	};
 
 	BattleDataManager.getMove = function (move, gen) {
-		if (!gen || gen > 9 || gen < 1) gen = 9;
+		const isChampions = (gen === 'champions');
+		const genNum = normalizeGen(gen);
 		move = Text.toId(move || "");
 		if (move.indexOf("hiddenpower") === 0) {
 			move = move.replace(/[0-9]/g, "");
@@ -191,7 +206,7 @@ exports.setup = function (App) {
 			temp = App.data.getMoves()[move];
 			for (let i in temp) moveData[i] = temp[i];
 		} catch (e) { }
-		for (let i = 8; i >= gen; i--) {
+		for (let i = 8; i >= genNum; i--) {
 			try {
 				temp = require(Path.resolve(BAT_DATA_DIR, "gen" + i, "moves.js")).BattleMovedex[move];
 				if (!temp) continue;
@@ -202,6 +217,17 @@ exports.setup = function (App) {
 				for (let i in moveData) delete moveData[i];
 			}
 			for (let i in temp) moveData[i] = temp[i];
+		}
+		if (isChampions) {
+			try {
+				temp = require(Path.resolve(BAT_DATA_DIR, "champions", "moves.js")).BattleMovedex[move];
+				if (temp) {
+					if (!temp.inherit) {
+						for (let i in moveData) delete moveData[i];
+					}
+					for (let i in temp) moveData[i] = temp[i];
+				}
+			} catch (e) { }
 		}
 		if (moveData.name) {
 			moveData.id = Text.toId(moveData.name);
@@ -231,7 +257,7 @@ exports.setup = function (App) {
 	};
 
 	BattleDataManager.getItem = function (item, gen) {
-		if (!gen || gen > 9 || gen < 1) gen = 9;
+		gen = normalizeGen(gen);
 		item = Text.toId(item || "");
 		let itemData = Object.create(null);
 		let temp;
@@ -272,7 +298,7 @@ exports.setup = function (App) {
 	};
 
 	BattleDataManager.getAbility = function (ab, gen) {
-		if (!gen || gen > 9 || gen < 1) gen = 9;
+		gen = normalizeGen(gen);
 		ab = Text.toId(ab || "");
 		let ability = Object.create(null);
 		let temp;
@@ -325,12 +351,13 @@ exports.setup = function (App) {
 	};
 
 	class Move {
-		constructor(template) {
+		constructor(template, isChampions) {
 			if (!template || typeof template !== "object") throw new Error("Invalid move template");
 			this.template = template;
 			this.name = this.template.name;
 			this.id = this.template.id;
-			this.pp = Math.floor(this.template.pp * 1.60);
+			this.isChampions = !!isChampions;
+			this.pp = calcMovePP(this.template, this.isChampions);
 			this.disabled = false;
 			this.helpers = Object.create(null);
 		}
@@ -339,7 +366,7 @@ exports.setup = function (App) {
 			if (pp) {
 				this.pp += pp;
 			} else {
-				this.pp = Math.floor(this.template.pp * 1.60);
+				this.pp = calcMovePP(this.template, this.isChampions);
 			}
 		}
 	}
