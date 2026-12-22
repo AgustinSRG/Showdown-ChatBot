@@ -1,0 +1,39 @@
+<h3>Battle Log - Configuration</h3>
+<form method="post" action="">
+	<table border="0">
+		<tr>
+			<td>Max number of battles to keep logs: </td>
+			<td><input type="text" style="width: 100%; max-width: 40ch;" name="maxbattles" value="${MAXBATTLES}" /></td>
+			<td>Specify <em>0</em> to keep the logs indefinitely</td>
+		</tr>
+		<tr>
+			<td>Spectate tournaments in rooms: </td>
+			<td><input type="text" style="width: 100%; max-width: 40ch;" name="jointourbattles" value="${JOIN_TOUR_BATTLES}" /></td>
+			<td>(separated by commas)</td>
+		</tr>
+		<tr>
+			<td colspan="3"><input type="checkbox" name="jointourbattlesall" ${JOIN_TOUR_BATTLES_ALL} />&nbsp;Spectate tournament battles in all rooms.</td>
+		</tr>
+		<tr>
+			<td colspan="3"><input type="checkbox" name="joinlobbybattles" ${JOIN_LOBBY_BATTLES} />&nbsp;Spectate battles announced in the lobby.</td>
+		</tr>
+	</table>
+	<p><input type="submit" name="editlogconfig" value="Save Changes" /></p>
+</form>
+<p><span class="${REQUEST_RESULT}">${REQUEST_MSG}</span></p>
+<hr />
+<h3>Battle Log - Files</h3>
+<blockquote>
+	<table border="1" style="width: 100%;">
+		<tr>
+			<td><div align="center"><strong>File</strong></div></td>
+			<td><div align="center"><strong>Options</strong></div></td>
+			<td><div align="center"><strong>Title</strong></div></td>
+			<td><div align="center"><strong>Date</strong></div></td>
+			<td><div align="center"><strong>Size</strong></div></td>
+			<td><div align="center"><strong>State</strong></div></td>
+		</tr>
+		${LOG_FILES}
+	</table>
+</blockquote>
+		

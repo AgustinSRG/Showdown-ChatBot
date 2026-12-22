@@ -1,0 +1,23 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "node_modules/**": true
+    },
+    "cSpell.words": [
+		"pastebin",
+		"Pastebin",
+		"pokedex"
+	],
+    "editor.indentSize": "tabSize",
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+    "editor.insertSpaces": false,
+    "editor.formatOnSave": true,
+    "restructuredtext.editor.listEditing.list.indentationSize": "inherit"
+  }
+}

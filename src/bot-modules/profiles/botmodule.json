@@ -1,0 +1,37 @@
+{
+	"id": "profiles",
+	"name": "Profiles",
+	"main": "main.js",
+	"commands": [
+		"commands.js"
+	],
+	"permissions": {
+		"regdate": {
+			"group": "voice"
+		},
+		"usernamecolor": {
+			"group": "voice"
+		},
+		"profile": {
+			"group": "voice"
+		},
+		"profilesettings": {
+			"group": "driver"
+		},
+		"profileadmin": {
+			"group": "admin"
+		},
+		"badgeadmin": {
+			"group": "admin"
+		},
+		"badgegive": {
+			"group": "admin"
+		}
+	},
+	"langfiles": [
+		"./commands/profile.translations",
+		"./commands/regdate.translations",
+		"./commands/usercolor.translations"
+	],
+	"description": "User profile commands, and related"
+}

@@ -1,0 +1,17 @@
+<p><strong>Rooms with quotes:</strong> ${ROOMS}</p>
+<form method="post" action=""><label>Room: <input name="room" type="text" value="${ROOM}" /></label> <input type="submit" value="View Room" /></form>
+<table border="1">
+	<tr>
+		<td width="40">#</td><td width="600"><div align="center"><strong>Quote</strong></div></td>
+		<td width="150"><div align="center"><strong>Options</strong></div></td>
+	</tr>
+	${QUOTES}
+</table>
+<hr />
+<p><a href="/quotejoke/listquotes/?room=${ROOM}" target="_blank">View List of Quotes here</a></p>
+<form method="post" action="">
+	<input type="hidden" name="room" value="${ROOM}" />
+	<p><input name="content" type="text" style="width: 100%; max-width: 120ch;" maxlength="300" /></p>
+	<p><input type="submit" name="add" value="Add New Quote" /></p>
+</form>
+<p><span class="${REQUEST_RESULT}">${REQUEST_MSG}</span></p>

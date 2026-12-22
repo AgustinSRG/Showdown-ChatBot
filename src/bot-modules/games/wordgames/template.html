@@ -1,0 +1,18 @@
+<script type="text/javascript">
+	function removeGroup(group) {
+		var elem = document.getElementById('confirm-' + group);
+		if (elem) {
+			elem.innerHTML = '<form style="display:inline;" method="post" action=""><input type="hidden" name="wordgroup" value="' + group + '" />Are you sure?&nbsp;<input type="submit" name="delgroup" value="Confirm Delete" /></form>';
+		}
+		return false;
+	}
+</script>
+<h2>Words for Games</h2>
+<p><strong>Groups:</strong> ${GROUP_NAMES}</p>
+<form method="post" action=""><label>View group: <input name="wordgroup" type="text" value="${GROUP}" /></label> <input type="submit" value="Filter" /></form>
+<form method="post" action="">
+	<p><strong>Group Name</strong>:&nbsp;<input name="wordgroup" type="text" style="width: 100%; max-width: 30ch;" /></p><p><textarea name="words" style="width: 100%; max-width: 100ch;" rows="3">${WORDS}</textarea></p>
+	<p><input type="submit" name="add" value="Add Group" />  (words separated by commas)</p>
+</form>
+${GROUPS}
+<p><span class="${REQUEST_RESULT}">${REQUEST_MSG}</span></p>

@@ -1,0 +1,28 @@
+{
+	"id": "misc",
+	"name": "Misc",
+	"main": "main.js",
+	"commands": [
+		"commands.js"
+	],
+	"permissions": {
+		"randomanswer": {
+			"group": "voice"
+		},
+		"random": {
+			"group": "voice"
+		},
+		"randpoke": {
+			"group": "voice"
+		},
+		"wikipedia": {
+			"group": "voice"
+		}
+	},
+	"langfiles": [
+		"./commands/fun.translations",
+		"./commands/randomanswer.translations",
+		"./commands/wiki.translations"
+	],
+	"description": "Misc Commands Plugins"
+}

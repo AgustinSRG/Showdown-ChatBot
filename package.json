@@ -1,0 +1,41 @@
+{
+	"name": "showdown-chatbot",
+	"version": "2.32.1",
+	"author": {
+		"name": "Agustin San Roman",
+		"email": "agustinsanromanguzman@gmail.com",
+		"url": "https://github.com/AgustinSRG"
+	},
+	"scripts": {
+		"start": "node run-forever",
+		"test": "eslint --cache ./showdown-chatbot ./config-example.js ./src/ ./add-ons/",
+		"fix-test": "eslint --fix --cache ./showdown-chatbot ./config-example.js ./src/ ./add-ons/"
+	},
+	"main": "showdown-chatbot",
+	"bin": "showdown-chatbot",
+	"engines": {
+		"node": "> 18.0.0"
+	},
+	"dependencies": {
+		"@asanrom/showdown-chatbot-codemirror": "1.0.2",
+		"busboy": "1.6.0",
+		"json5": "2.2.3",
+		"websocket": "1.0.35"
+	},
+	"optionalDependencies": {
+		"githubhook": "1.9.3",
+		"mysql2": "3.24.6"
+	},
+	"description": "Bot for Pokemon Showdown",
+	"homepage": "https://github.com/AgustinSRG/Showdown-ChatBot",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/AgustinSRG/Showdown-ChatBot.git"
+	},
+	"private": true,
+	"license": "MIT",
+	"devDependencies": {
+		"eslint": "10.17.0",
+		"globals": "17.15.0"
+	}
+}

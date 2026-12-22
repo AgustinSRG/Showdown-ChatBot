@@ -1,0 +1,14 @@
+<table border="1">
+	<tr>
+		<td width="600"><div align="center"><strong>Joke</strong></div></td>
+		<td width="150"><div align="center"><strong>Options</strong></div></td>
+	</tr>
+	${JOKES}
+</table>
+<hr />
+<p><a href="/quotejoke/listjokes/" target="_blank">View List of Jokes here</a></p>
+<form method="post" action="">
+	<p><input name="content" type="text" style="width: 100%; max-width: 120ch;" maxlength="300" /></p>
+	<p><input type="submit" name="add" value="Add New Joke" /></p>
+</form>
+<p><span class="${REQUEST_RESULT}">${REQUEST_MSG}</span></p>

@@ -1,0 +1,30 @@
+{
+  "id": "timers",
+  "name": "Timers",
+  "main": "main.js",
+  "commands": [
+    "commands.js"
+  ],
+  "handlers": [
+    "server-handler.js"
+  ],
+  "permissions": {
+    "timer": {
+      "group": "driver"
+    },
+    "repeat": {
+      "group": "driver"
+    },
+    "repeatcmd": {
+      "group": "mod"
+    },
+    "clearrepeatroom": {
+      "group": "admin"
+    }
+  },
+  "langfiles": [
+    "./commands.translations",
+    "./timers.translations"
+  ],
+  "description": "Timeout commands for chat rooms"
+}

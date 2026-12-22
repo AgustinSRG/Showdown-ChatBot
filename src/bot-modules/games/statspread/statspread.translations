@@ -1,0 +1,10 @@
+# Translations File
+@ games-statspread
+%english
+$start = A new game of Stat Spread is starting!
+$round = Round
+$timeout = Time is up!
+%spanish
+$start = ¡Ha comenzado una nueva partida de Stat Spread!
+$round = Ronda
+$timeout = ¡Se acabó el tiempo!
