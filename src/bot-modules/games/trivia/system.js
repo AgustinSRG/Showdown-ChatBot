@@ -29,11 +29,12 @@ exports.setup = function (App) {
 		return i;
 	};
 
-	TriviaSystem.addQuestion = function (text, answers) {
+	TriviaSystem.addQuestion = function (text, answers, category) {
 		let i = TriviaSystem.getFreeId();
 		data[i] = {
 			clue: text,
 			answers: answers,
+			category: category || 'General',
 		};
 	};
 

@@ -28,6 +28,7 @@ exports.setup = function (App) {
 
 		let mod = App.modules.games.system.templates.wordgames;
 		let ok = null, error = null;
+		let selectedGroup = (context.post.wordgroup || (context.query && context.query.group) || '').trim();
 		let errAdd = false;
 
 		if (context.post.add) {
@@ -102,6 +103,7 @@ exports.setup = function (App) {
 
 		htmlVars.groups = '';
 		for (let group in mod.data) {
+			if (selectedGroup && Text.toId(selectedGroup) !== Text.toId(group)) continue;
 			htmlVars.groups += groupTemplate.make({
 				group: Text.escapeHTML(group),
 				words: Text.escapeHTML(mod.data[group].join(', ')),
@@ -109,6 +111,8 @@ exports.setup = function (App) {
 		}
 
 		htmlVars.words = Text.escapeHTML(errAdd ? (context.post.words || "") : '');
+		htmlVars.group = Text.escapeHTML(selectedGroup);
+		htmlVars.group_names = Object.keys(mod.data).sort().map(g => '<a href=\"?group=' + encodeURIComponent(g) + '\">' + Text.escapeHTML(g) + '</a>').join(' | ');
 		htmlVars.request_result = (ok ? 'ok-msg' : (error ? 'error-msg' : ''));
 		htmlVars.request_msg = (ok ? ok : (error || ""));
 

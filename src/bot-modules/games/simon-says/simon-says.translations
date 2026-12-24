@@ -1,0 +1,7 @@
+# Translations File
+@ games-simon-says
+%english
+$start = A new game of Simon Says is starting.
+$join = Use
+%spanish
+$start = Ha comenzado una nueva partida de Simón dice.

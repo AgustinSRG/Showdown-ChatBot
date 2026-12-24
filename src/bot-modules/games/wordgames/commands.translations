@@ -15,6 +15,7 @@ $games = games
 $maxpoints = max points
 $anstime = seconds to answer
 $maxfails = max fails
+$groups = optional groups separated by | (after the answer time)
 
 %spanish
 

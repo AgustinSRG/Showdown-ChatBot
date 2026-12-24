@@ -27,10 +27,10 @@ exports.setup = function (App) {
 	}
 
 	class PokeHangman {
-		constructor(room, maxFails) {
+		constructor(room, maxFails, groups) {
 			this.room = room;
 
-			let data = App.modules.games.system.templates.wordgames.getRandomWord();
+			let data = App.modules.games.system.templates.wordgames.getRandomWord(groups || []);
 			this.word = data.word;
 			this.wordId = toWordId(this.word);
 			this.clue = data.clue;

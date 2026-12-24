@@ -28,12 +28,13 @@ exports.setup = function (App) {
 	}
 
 	class Trivia {
-		constructor(room, games, maxpoints, ansTime) {
+		constructor(room, games, maxpoints, ansTime, categories) {
 			this.room = room;
 			this.lang = getLanguage(this.room);
 			this.games = games || 0;
 			this.maxpoints = maxpoints || 0;
 			this.ansTime = ansTime || Default_Answer_Time;
+			this.categories = categories || [];
 
 			this.status = 'new';
 			this.validAnswers = [];
@@ -46,7 +47,9 @@ exports.setup = function (App) {
 			this.timer = null;
 
 			let data = App.modules.games.system.templates.trivia.data;
-			this.questions = randomize(Object.values(data));
+			let questions = Object.values(data);
+			if (this.categories.length) questions = questions.filter(q => this.categories.some(c => Text.toId(c) === Text.toId(q.category || 'General')));
+			this.questions = randomize(questions);
 			this.qid = -1;
 		}
 

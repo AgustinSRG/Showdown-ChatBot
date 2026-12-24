@@ -18,6 +18,8 @@ $10 = quote
 $11 = joke
 $12 = Feature not available
 $13 = text
+$14 = quote number or room, quote number
+$15 = page number or room, page number
 
 %spanish
 
@@ -34,4 +36,6 @@ $9 = Chiste no encontrado
 $10 = cita
 $11 = chiste
 $12 = Funcionalidad no disponible
-$13 = texto
+$13 = text
+$14 = quote number or room, quote number
+$15 = page number or room, page numbero

@@ -28,6 +28,7 @@ exports.setup = function (App) {
 
 		let mod = App.modules.games.system.templates.trivia;
 		let ok = null, error = null;
+		let category = (context.post.category || (context.query && context.query.category) || '').trim();
 
 		if (context.post.add) {
 			let text = (context.post.clue || "").trim();
@@ -49,7 +50,7 @@ exports.setup = function (App) {
 			}
 
 			if (!error) {
-				mod.addQuestion(text, aux);
+				mod.addQuestion(text, aux, category || 'General');
 				mod.db.write();
 				App.logServerAction(context.user.id, "Changed Trivia Questions (Add)");
 				ok = "Added trivia question";
@@ -79,6 +80,7 @@ exports.setup = function (App) {
 			if (!error) {
 				mod.data[id].clue = text;
 				mod.data[id].answers = aux;
+				mod.data[id].category = category || mod.data[id].category || 'General';
 				mod.db.write();
 				App.logServerAction(context.user.id, "Changed Trivia Questions (Edit)");
 				ok = "Added trivia question";
@@ -105,13 +107,18 @@ exports.setup = function (App) {
 
 		htmlVars.questions = '';
 		for (let id in mod.data) {
+			if (category && Text.toId(mod.data[id].category || 'General') !== Text.toId(category)) continue;
 			htmlVars.questions += questionTemplate.make({
 				id: Text.escapeHTML(id),
 				clue: Text.escapeHTML(mod.data[id].clue),
 				answers: Text.escapeHTML(mod.data[id].answers.join(', ')),
+				category: Text.escapeHTML(mod.data[id].category || 'General'),
 			});
 		}
 
+		const categories = Array.from(new Set(Object.values(mod.data).map(q => q.category || 'General'))).sort();
+		htmlVars.categories = categories.map(c => '<a href=\"?category=' + encodeURIComponent(c) + '\">' + Text.escapeHTML(c) + '</a>').join(' | ');
+		htmlVars.category = Text.escapeHTML(category);
 		htmlVars.request_result = (ok ? 'ok-msg' : (error ? 'error-msg' : ''));
 		htmlVars.request_msg = (ok ? ok : (error || ""));
 

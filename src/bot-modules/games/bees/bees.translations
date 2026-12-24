@@ -1,0 +1,8 @@
+# Translations File
+@ games-bees
+%english
+$start = A new game of BEES is starting!
+$join = Use
+$run = Run now!
+%spanish
+$start = ¡Ha comenzado una nueva partida de ABEJAS!

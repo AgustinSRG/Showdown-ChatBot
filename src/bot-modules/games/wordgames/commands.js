@@ -26,7 +26,7 @@ module.exports = {
 		if (!this.can('games', this.room)) return this.replyAccessDenied('games');
 		if (!this.arg) {
 			return this.errorReply(this.usage({desc: this.mlt('games')},
-				{desc: this.mlt('maxpoints'), optional: true}, {desc: this.mlt('anstime'), optional: true}));
+				{desc: this.mlt('maxpoints'), optional: true}, {desc: this.mlt('anstime'), optional: true}, {desc: this.mlt('groups'), optional: true}));
 		}
 		let args = this.args;
 		if (this.getRoomType(this.room) !== 'chat') return this.errorReply(this.mlt('nochat'));
@@ -39,17 +39,18 @@ module.exports = {
 			points = 0;
 		}
 		let ansTime = parseInt(args[2] || "30");
+		let groups = (args[3] || '').split('|').map(x => x.trim()).filter(Boolean);
 		if (isNaN(ansTime) || ansTime < 10 || ansTime > 300) {
 			return this.errorReply(this.mlt(0));
 		}
 		if (games < 0 || points < 0 || isNaN(games) || isNaN(points)) {
 			return this.errorReply(this.usage({desc: this.mlt('games')},
-				{desc: this.mlt('maxpoints'), optional: true}, {desc: this.mlt('anstime'), optional: true}));
+				{desc: this.mlt('maxpoints'), optional: true}, {desc: this.mlt('anstime'), optional: true}, {desc: this.mlt('groups'), optional: true}));
 		}
-		if (App.modules.games.system.templates.wordgames.isDataEmpty()) {
+		if (App.modules.games.system.templates.wordgames.isDataEmpty(groups)) {
 			return this.errorReply(this.mlt(2));
 		}
-		let anagrams = new Anagrams(this.room, games, points, ansTime * 1000);
+		let anagrams = new Anagrams(this.room, games, points, ansTime * 1000, groups);
 		if (!App.modules.games.system.createGame(this.room, anagrams, trigger.anagrams)) {
 			return this.errorReply(this.mlt(1));
 		}
@@ -60,14 +61,16 @@ module.exports = {
 		const Hangman = App.modules.games.system.templates.wordgames.hangman;
 		if (!this.can('games', this.room)) return this.replyAccessDenied('games');
 		if (this.getRoomType(this.room) !== 'chat') return this.errorReply(this.mlt('nochat'));
-		let maxFails = parseInt(this.arg || '0');
+		let parts = (this.arg || '').split(',');
+		let maxFails = parseInt(parts[0] || '0');
+		let groups = (parts[1] || '').split('|').map(x => x.trim()).filter(Boolean);
 		if (isNaN(maxFails) || maxFails < 0) {
-			return this.errorReply(this.usage({desc: this.mlt('maxfails'), optional: true}));
+			return this.errorReply(this.usage({desc: this.mlt('maxfails'), optional: true}, {desc: this.mlt('groups'), optional: true}));
 		}
-		if (App.modules.games.system.templates.wordgames.isDataEmpty()) {
+		if (App.modules.games.system.templates.wordgames.isDataEmpty(groups)) {
 			return this.errorReply(this.mlt(2));
 		}
-		let hangman = new Hangman(this.room, maxFails);
+		let hangman = new Hangman(this.room, maxFails, groups);
 		if (!App.modules.games.system.createGame(this.room, hangman, trigger.hangman)) {
 			return this.errorReply(this.mlt(1));
 		}

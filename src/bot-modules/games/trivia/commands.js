@@ -19,7 +19,7 @@ module.exports = {
 		if (!this.can('games', this.room)) return this.replyAccessDenied('games');
 		if (!this.arg) {
 			return this.errorReply(this.usage({desc: this.mlt('games')},
-				{desc: this.mlt('maxpoints'), optional: true}, {desc: this.mlt('anstime'), optional: true}));
+				{desc: this.mlt('maxpoints'), optional: true}, {desc: this.mlt('anstime'), optional: true}, {desc: this.mlt('categories'), optional: true}));
 		}
 		let args = this.args;
 		if (this.getRoomType(this.room) !== 'chat') return this.errorReply(this.mlt('nochat'));
@@ -32,17 +32,20 @@ module.exports = {
 			points = 0;
 		}
 		let ansTime = parseInt(args[2] || "30");
+		let categories = (args[3] || '').split('|').map(x => x.trim()).filter(Boolean);
 		if (isNaN(ansTime) || ansTime < 10 || ansTime > 300) {
 			return this.errorReply(this.mlt(0));
 		}
 		if (games < 0 || points < 0 || isNaN(games) || isNaN(points)) {
 			return this.errorReply(this.usage({desc: this.mlt('games')},
-				{desc: this.mlt('maxpoints'), optional: true}, {desc: this.mlt('anstime'), optional: true}));
+				{desc: this.mlt('maxpoints'), optional: true}, {desc: this.mlt('anstime'), optional: true}, {desc: this.mlt('categories'), optional: true}));
 		}
-		if (App.modules.games.system.templates.trivia.isDataEmpty()) {
+		const triviaData = App.modules.games.system.templates.trivia.data;
+		const matching = Object.values(triviaData).filter(q => !categories.length || categories.some(c => Text.toId(c) === Text.toId(q.category || 'General')));
+		if (!matching.length) {
 			return this.errorReply(this.mlt(2));
 		}
-		let trivia = new Trivia(this.room, games, points, ansTime * 1000);
+		let trivia = new Trivia(this.room, games, points, ansTime * 1000, categories);
 		if (!App.modules.games.system.createGame(this.room, trivia, trigger)) {
 			return this.errorReply(this.mlt(1));
 		}

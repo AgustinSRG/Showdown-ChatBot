@@ -28,12 +28,13 @@ exports.setup = function (App) {
 	}
 
 	class Anagrams {
-		constructor(room, games, maxpoints, ansTime) {
+		constructor(room, games, maxpoints, ansTime, groups) {
 			this.room = room;
 			this.lang = getLanguage(this.room);
 			this.games = games || 0;
 			this.maxpoints = maxpoints || 0;
 			this.ansTime = ansTime || Default_Answer_Time;
+			this.groups = groups || [];
 
 			this.status = 'new';
 			this.word = '';
@@ -103,7 +104,7 @@ exports.setup = function (App) {
 					}
 				}
 			}
-			let question = App.modules.games.system.templates.wordgames.getRandomWord();
+			let question = App.modules.games.system.templates.wordgames.getRandomWord(this.groups);
 			this.clue = question.clue;
 			this.word = question.word;
 			this.wordId = toWordId(this.word);

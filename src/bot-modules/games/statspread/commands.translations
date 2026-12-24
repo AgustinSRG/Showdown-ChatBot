@@ -1,0 +1,13 @@
+# Translations File
+@ games-statspread-cmd
+%english
+$nochat = This command is only available for chat rooms
+$1 = There is already a game in this room
+$invalid = Invalid settings. Use: .statspread [games], [max points], [seconds to answer].
+$games = number of rounds
+$maxpoints = points to win
+$anstime = seconds to answer
+%spanish
+$nochat = Este comando solo está disponible para las salas de chat
+$1 = Ya hay un juego activo en esta sala
+$invalid = Configuración no válida. Usa: .statspread [partidas], [puntos máximos], [segundos para responder].

@@ -8,13 +8,17 @@ class QuoteMod {
 	constructor(App) {
 		this.db = App.dam.getDataBase('quote-joke.json');
 		this.data = this.db.data;
+		if (Object.prototype.hasOwnProperty.call(this.data, 'quotes')) {
+			delete this.data.quotes; // Remove the obsolete global quote pool.
+			this.db.write();
+		}
 		if (!this.data.jokes) {
 			this.data.jokes = Object.create(null);
 		}
-		if (!this.data.quotes) {
-			this.data.quotes = Object.create(null);
-		}
-		this.quotes = this.data.quotes;
+		if (!this.data.roomQuotes) this.data.roomQuotes = Object.create(null);
+		// Room-scoped quotes replace the old global quote pool.
+		this.roomQuotes = this.data.roomQuotes;
+		this.quotes = Object.create(null);
 		this.jokes = this.data.jokes;
 	}
 
@@ -22,36 +26,44 @@ class QuoteMod {
 		this.db.write();
 	}
 
-	getRandomQuote() {
-		let data = Object.keys(this.quotes);
-		if (!data.length) return null;
-		return this.quotes[data[Math.floor(Math.random() * data.length)]];
+	getQuotes(room) {
+		room = String(room || '').toLowerCase();
+		if (!this.roomQuotes[room]) this.roomQuotes[room] = Object.create(null);
+		return this.roomQuotes[room];
 	}
 
-	searchQuote(words) {
+	getRandomQuote(room) {
+		let quotes = this.getQuotes(room);
+		let data = Object.keys(quotes);
+		if (!data.length) return null;
+		return quotes[data[Math.floor(Math.random() * data.length)]];
+	}
+
+	searchQuote(words, room) {
+		const roomQuotes = this.getQuotes(room);
 		words = words.toLowerCase();
 		let quotes = [];
-		for (let q in this.quotes) {
-			if (this.quotes[q].toLowerCase().indexOf(words) >= 0) {
-				quotes.push(this.quotes[q]);
+		for (let q in roomQuotes) {
+			if (roomQuotes[q].toLowerCase().indexOf(words) >= 0) {
+				quotes.push(roomQuotes[q]);
 			}
 		}
 		if (!quotes.length) return null;
 		return quotes[Math.floor(Math.random() * quotes.length)];
 	}
 
-	addQuote(text) {
+	addQuote(text, room) {
+		const quotes = this.getQuotes(room);
 		let num = 0;
-		while (this.quotes[num]) {
-			num++;
-		}
-		this.quotes[num] = text;
+		while (Object.prototype.hasOwnProperty.call(quotes, num)) num++;
+		quotes[num] = text;
 	}
 
-	getQuoteId(text) {
+	getQuoteId(text, room) {
+		const quotes = this.getQuotes(room);
 		text = (text || "").toLowerCase().trim();
-		for (let i in this.quotes) {
-			let quote = this.quotes[i].toLowerCase();
+		for (let i in quotes) {
+			let quote = quotes[i].toLowerCase();
 			if (quote === text) {
 				return i;
 			}
@@ -59,8 +71,8 @@ class QuoteMod {
 		return -1;
 	}
 
-	removeQuote(id) {
-		delete this.quotes[id];
+	removeQuote(id, room) {
+		delete this.getQuotes(room)[id];
 	}
 
 	getRandomJoke() {

@@ -13,6 +13,7 @@ $2 = Trivia questions database is empty
 $games = games
 $maxpoints = max points
 $anstime = seconds to answer
+$categories = optional categories separated by |
 
 %spanish
 
